@@ -36,3 +36,7 @@ w32tm /config /reliable:yes
 net start w32time
 w32tm /query /configuration | Select-String NtpServer:
 ```
+#### Check Uptime
+```
+wmic path Win32_OperatingSystem get LastBootUpTime
+```
