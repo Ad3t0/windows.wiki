@@ -1,1 +1,1 @@
-Welcome to the windows wiki!
+[![](https://i.imgur.com/bzG7kdD.png)](#)
