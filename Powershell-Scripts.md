@@ -90,3 +90,7 @@ Installs RDP Wrapper
 ```powershell
 Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/Ad3t0/windows/master/powershell-core/RDPWrapperInstall.ps1'))
 ```
+## Apps
+```
+choco install opera rdmfree notepadplusplus github-desktop vscode vlc obs logitechgaming putty winscp dbeaver discord megasync
+```
