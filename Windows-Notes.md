@@ -1,4 +1,3 @@
-# Notes
 #### Filter Windows Logins
 ```
 <QueryList>
