@@ -1,5 +1,3 @@
-[![](https://i.imgur.com/bzG7kdD.png)](#)
-
 ## WinMultiTool
 Windows multi tool for updates, temp file cleanup, package installs
 ```powershell
