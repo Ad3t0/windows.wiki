@@ -1,0 +1,39 @@
+# Notes
+#### Filter Windows Logins
+```
+<QueryList>
+  <Query Id="0" Path="Security">
+    <Select Path="Security">
+      *[
+        EventData[Data[@Name='LogonType']='2']
+        and
+        System[(EventID='4624')]
+      ]
+    </Select>
+  </Query>
+</QueryList>
+```
+#### Transfer all FSMO Roles
+```
+Move-ADDirectoryServerOperationMasterRole "DC1" –OperationMasterRole 0,1,2,3,4
+```
+#### Seize all FSMO Roles
+```
+Move-ADDirectoryServerOperationMasterRole "DC1" –OperationMasterRole 0,1,2,3,4 -Force
+```
+#### Reset Domain Admin Password Error 4000, 4007
+```
+netdom resetpwd /server:PDC.domain.com /userd:Domain\domain_admin /passwordd:*
+```
+#### Restore Deleted AD Object
+```
+Get-ADObject -Filter {displayName -eq 'Full Name'} -IncludeDeletedObjects | Restore-ADObject
+```
+#### Set time server to time.nist.gov
+```
+net stop w32time
+w32tm /config /syncfromflags:manual /manualpeerlist:time.nist.gov
+w32tm /config /reliable:yes
+net start w32time
+w32tm /query /configuration | Select-String NtpServer:
+```
