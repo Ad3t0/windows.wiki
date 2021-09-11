@@ -36,7 +36,7 @@ netdom resetpwd /server:PDC.domain.com /userd:Domain\domain_admin /passwordd:*
 ```
 Get-ADObject -Filter {displayName -eq 'Full Name'} -IncludeDeletedObjects | Restore-ADObject
 ```
-#### Set time server to time.nist.gov
+#### Set time server
 ```
 net stop w32time
 w32tm /config /syncfromflags:manual /manualpeerlist:time.cloudflare.com
