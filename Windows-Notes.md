@@ -39,7 +39,7 @@ Get-ADObject -Filter {displayName -eq 'Full Name'} -IncludeDeletedObjects | Rest
 #### Set time server to time.nist.gov
 ```
 net stop w32time
-w32tm /config /syncfromflags:manual /manualpeerlist:time.nist.gov
+w32tm /config /syncfromflags:manual /manualpeerlist:time.cloudflare.com
 w32tm /config /reliable:yes
 net start w32time
 w32tm /query /configuration | Select-String NtpServer:
