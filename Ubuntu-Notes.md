@@ -7,11 +7,12 @@ network:
   version: 2
   renderer: networkd
   ethernets:
-    ens3:
+    ens160:
       dhcp4: no
       addresses:
-        - 192.168.121.221/24
-      gateway4: 192.168.121.1
+        - 192.168.250.10/24
+      gateway4: 192.168.250.1
       nameservers:
-          addresses: [8.8.8.8, 1.1.1.1]
+		  search: [TEST.lan]
+          addresses: [192.168.250.2, 192.168.250.1]
 ```
