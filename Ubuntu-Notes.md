@@ -8,11 +8,14 @@ network:
   renderer: networkd
   ethernets:
     ens160:
-      dhcp4: no
+      dhcp4: 'no'
       addresses:
         - 192.168.250.10/24
       gateway4: 192.168.250.1
       nameservers:
-		  search: [TEST.lan]
-          addresses: [192.168.250.2, 192.168.250.1]
+        search:
+          - TEST.lan
+        addresses:
+          - 192.168.250.2
+          - 192.168.250.1
 ```
