@@ -1,4 +1,5 @@
 ```
+sudo rm /etc/netplan/01-netcfg.yaml
 sudo nano /etc/netplan/01-netcfg.yaml
 ```
 
@@ -18,4 +19,7 @@ network:
         addresses:
           - 192.168.250.2
           - 192.168.250.1
+```
+```
+sudo netplan apply
 ```
