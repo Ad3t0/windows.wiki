@@ -36,6 +36,12 @@ netdom resetpwd /server:PDC.domain.com /userd:Domain\domain_admin /passwordd:*
 ```
 Get-ADObject -Filter {displayName -eq 'Full Name'} -IncludeDeletedObjects | Restore-ADObject
 ```
+#### Set time server to domain hierarchy
+```
+w32tm /query /source
+w32tm /config /syncfromflags:DOMHIER /update
+w32tm /resync
+```
 #### Set time server
 ```
 net stop w32time
