@@ -6,20 +6,6 @@ DISM /online /Set-Edition:ServerStandard /ProductKey:N69G4-B89J2-4G8F4-WWYCC-J46
 ```
 DISM /online /Set-Edition:ServerDatacenter /ProductKey:WMDGN-G9PQG-XVVXX-R3X43-63DFG /AcceptEula
 ```
-#### Filter Windows Logins
-```
-<QueryList>
-  <Query Id="0" Path="Security">
-    <Select Path="Security">
-      *[
-        EventData[Data[@Name='LogonType']='2']
-        and
-        System[(EventID='4624')]
-      ]
-    </Select>
-  </Query>
-</QueryList>
-```
 #### Transfer all FSMO Roles
 ```
 Move-ADDirectoryServerOperationMasterRole "DC1" –OperationMasterRole 0,1,2,3,4
@@ -56,5 +42,4 @@ $cert = New-SelfSignedCertificate -certstorelocation cert:\localmachine\my -dnsn
 $pwd = ConvertTo-SecureString -String '12345678' -Force -AsPlainText
 $path = 'cert:\localMachine\my\' + $cert.thumbprint
 Export-PfxCertificate -cert $path -FilePath c:\cert.pfx -Password $pwd
-
 ```
