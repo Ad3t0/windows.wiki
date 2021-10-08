@@ -50,7 +50,11 @@ w32tm /config /reliable:yes
 net start w32time
 w32tm /query /configuration | Select-String NtpServer:
 ```
-#### Check Uptime
+#### Generate and export .pfx cert
 ```
-wmic path Win32_OperatingSystem get LastBootUpTime
+$cert = New-SelfSignedCertificate -certstorelocation cert:\localmachine\my -dnsname test.com
+$pwd = ConvertTo-SecureString -String '12345678' -Force -AsPlainText
+$path = 'cert:\localMachine\my\' + $cert.thumbprint
+Export-PfxCertificate -cert $path -FilePath c:\cert.pfx -Password $pwd
+
 ```
