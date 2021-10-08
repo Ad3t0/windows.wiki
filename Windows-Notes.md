@@ -38,7 +38,8 @@ w32tm /query /configuration | Select-String NtpServer:
 ```
 #### Generate and export .pfx cert
 ```
-$cert = New-SelfSignedCertificate -certstorelocation cert:\localmachine\my -dnsname test.com
+$notafter = (Get-date).AddYears(10)
+$cert = New-SelfSignedCertificate -certstorelocation cert:\localmachine\my -dnsname test.com -NotAfter $notafter
 $pwd = ConvertTo-SecureString -String '12345678' -Force -AsPlainText
 $path = 'cert:\localMachine\my\' + $cert.thumbprint
 Export-PfxCertificate -cert $path -FilePath c:\cert.pfx -Password $pwd
