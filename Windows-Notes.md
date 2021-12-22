@@ -31,10 +31,10 @@ w32tm /resync
 #### Set time server
 ```
 net stop w32time
-w32tm /config /syncfromflags:manual /manualpeerlist:time.cloudflare.com
-w32tm /config /reliable:yes
+w32tm /config /manualpeerlist:time.nist.gov,0x1 /syncfromflags:manual /reliable:yes /update
 net start w32time
-w32tm /query /configuration | Select-String NtpServer:
+w32tm /resync /force
+w32tm /query /configuration
 ```
 #### Generate and export .pfx cert
 ```
