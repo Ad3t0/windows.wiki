@@ -30,8 +30,8 @@ w32tm /resync
 ```
 #### Set time server
 ```
-net stop w32time
 w32tm /config /manualpeerlist:time.nist.gov,0x1 /syncfromflags:manual /reliable:yes /update
+net stop w32time
 net start w32time
 w32tm /resync /force
 w32tm /query /configuration
