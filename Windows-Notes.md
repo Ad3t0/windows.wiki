@@ -24,12 +24,14 @@ Get-ADObject -Filter {displayName -eq 'Full Name'} -IncludeDeletedObjects | Rest
 ```
 #### Set time server to domain hierarchy
 ```
+Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\w32time\TimeProviders\VMICTimeProvider" -Name "Enabled" -Value 0
 w32tm /query /source
 w32tm /config /syncfromflags:DOMHIER /update
 w32tm /resync
 ```
 #### Set time server
 ```
+Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\w32time\TimeProviders\VMICTimeProvider" -Name "Enabled" -Value 0
 w32tm /config /manualpeerlist:time.nist.gov,0x1 /syncfromflags:manual /reliable:yes /update
 net stop w32time
 net start w32time
