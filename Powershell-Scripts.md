@@ -3,6 +3,11 @@ Windows multi tool for updates, temp file cleanup, package installs
 ```powershell
 Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/Ad3t0/windows/master/powershell-core/WinMultiTool.ps1'))
 ```
+## ProfileMigrate
+Migrates data from C:\Users\CurrentUser\Documents, Desktop, Pictures to selected path
+```powershell
+Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/Ad3t0/windows/master/powershell-core/ProfileMigrate.ps1'))
+```
 ## OpenVPN_Setup
 Private OpenVPN with pulled config
 ```powershell
