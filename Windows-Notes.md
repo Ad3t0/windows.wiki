@@ -8,7 +8,7 @@ DISM /online /Set-Edition:ServerDatacenter /ProductKey:WMDGN-G9PQG-XVVXX-R3X43-6
 ```
 #### Convert Windows Server 2022 Evaluation to Datacenter
 ```
-DISM /online /Set-Edition:ServerDatacenter /ProductKey:XXXXX-XXXXX-XXXXX-XXXXX-XXXXX /AcceptEula
+DISM /online /Set-Edition:ServerDatacenter /ProductKey:WX4NM-KYWYW-QJJR4-XV3QB-6VM33 /AcceptEula
 ```
 #### Transfer all FSMO Roles
 ```
