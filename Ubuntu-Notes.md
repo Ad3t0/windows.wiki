@@ -1,4 +1,7 @@
 ```
+sudo timedatectl set-timezone America/Denver
+```
+```
 sudo crontab -e
 sudo service cron reload
 ```
