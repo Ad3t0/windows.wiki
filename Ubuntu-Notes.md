@@ -1,4 +1,8 @@
 ```
+sudo crontab -e
+sudo service cron reload
+```
+```
 sudo rm /etc/netplan/01-netcfg.yaml
 sudo nano /etc/netplan/01-netcfg.yaml
 ```
