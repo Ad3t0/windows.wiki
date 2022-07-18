@@ -1,13 +1,14 @@
+Set Timeszone
 ```
 sudo timedatectl set-timezone America/Denver
 ```
+Edit Crontab
 ```
 sudo crontab -e
 sudo service cron reload
 ```
 Set Network Config
 ```
-sudo rm /etc/netplan/01-netcfg.yaml
 sudo nano /etc/netplan/01-netcfg.yaml
 ```
 
