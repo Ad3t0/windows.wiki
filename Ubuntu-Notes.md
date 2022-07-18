@@ -1,4 +1,4 @@
-Set Timeszone
+Set Timezone
 ```
 sudo timedatectl set-timezone America/Denver
 ```
