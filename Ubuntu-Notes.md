@@ -5,6 +5,7 @@ sudo timedatectl set-timezone America/Denver
 sudo crontab -e
 sudo service cron reload
 ```
+Set Network Config
 ```
 sudo rm /etc/netplan/01-netcfg.yaml
 sudo nano /etc/netplan/01-netcfg.yaml
@@ -29,4 +30,8 @@ network:
 ```
 ```
 sudo netplan apply
+```
+Disk Speed Test
+```
+hdparm -Tt /dev/sda
 ```
